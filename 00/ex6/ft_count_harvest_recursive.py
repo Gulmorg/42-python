@@ -1,0 +1,10 @@
+def print_days(i):
+    if i:
+        print_days(i - 1)
+    print("Day", i + 1)
+
+
+def ft_count_harvest_recursive():
+    rng = int(input("Days until harvest: "))
+    print_days(rng - 1)
+    print("Harvest time!")
