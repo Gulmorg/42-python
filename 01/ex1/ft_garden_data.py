@@ -1,17 +1,16 @@
 class Plant:
-    def __init__(self, name: str = "", height: int = 0, age: int = 0):
-        self.name = name
-        self.height = height
-        self.age = age
+    def __init__(slf, name: str = "", height: int = 0, age: int = 0):
+        slf.name = name
+        slf.height = height
+        slf.age = age
+
+    def show(s):
+        print(f"{s.name.capitalize()}: {s.height}cm, {s.age} days old")
 
 
 if __name__ == "__main__":
-    plant = Plant("Rose", 25, 30)
-    print(plant.name)
-    print(plant.height)
-    print(plant.age)
-    plant = Plant()
-    print(plant.name)
-    print(plant.height)
-    print(plant.age)
-
+    print("=== Garden Plant Registry ===")
+    plant = Plant("rose", 25, 30)
+    plant.show()
+    plant = Plant("quere")
+    plant.show()
