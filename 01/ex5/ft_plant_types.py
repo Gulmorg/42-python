@@ -37,7 +37,9 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, color: str = ""):
+    def __init__(self, name: str = "", height:
+                 int = 0, age: int = 0, color: str = ""):
+        Plant.__init__(self, name, height, age)
         self._color = color
 
 
