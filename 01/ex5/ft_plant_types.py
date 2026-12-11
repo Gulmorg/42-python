@@ -1,5 +1,5 @@
 class Plant:
-    def __init__(self, name: str = "", height: int = 0, age: int = 0):
+    def __init__(self, name: str, height: int, age: int):
         self._name = name
         self._height = height
         self._age = age
@@ -24,10 +24,10 @@ class Plant:
             return
         self._age = age
 
-    def grow(self, growth: int = 1):
+    def grow(self, growth: int):
         self._height = self._height + growth
 
-    def age(self, days: int = 1):
+    def age(self, days: int):
         self.grow(days * 0.8)
         self._age = self._age + days
 
@@ -37,15 +37,60 @@ class Plant:
 
 
 class Flower(Plant):
-    def __init__(self, name: str = "", height:
-                 int = 0, age: int = 0, color: str = ""):
-        Plant.__init__(self, name, height, age)
+    def __init__(self, name: str, height: int, age: int,
+                 color: str):
+        super().__init__(name, height, age)
         self._color = color
+        self._bloomed = 0
+
+    def bloom(self):
+        print(f"[asking the {self._name.lower()} to bloom]")
+        self._bloomed = 1
+
+    def show(self):
+        super().show()
+        print(f"Color: {self._color.capitalize()}")
+        if self._bloomed:
+            print("Rose is blooming beautifully!")
+        else:
+            print("Rose has not bloomed yet")
+
+
+class Tree(Plant):
+    def __init__(self, name: str, height: int, age: int,
+                 trunk_diameter: int):
+        super().__init__(name, height, age)
+        self._trunk_diameter = trunk_diameter
+
+    def produce_shade(self):
+        print(f"[asking the {self._name.lower()} to produce shade]")
+        print(f"Tree Oak now produces a shade of \
+{self._height}cm long and {self._trunk_diameter}cm wide.")
+
+
+class Vegetable(Plant):
+    def __init__(self, name: str, height: int, age: int,
+                 harvest_season: str, nutritional_value: int):
+        super().__init__(name, height, age)
+        self._harvest_season = harvest_season
+        self._nutritional_value = nutritional_value
+
+    def grow(self, growth: int):
+        super().grow(growth)
+
+    def age(self, days: int):
+        super().age(days)
+        print(f"[make {self._name.lower()} grow and age for {days} days]")
+        self._nutritional_value += days
+
+    def show(self):
+        super().show()
+        print(f"Harvest season: {self._harvest_season.capitalize()}")
+        print(f"Nutritional value: {self._nutritional_value}")
 
 
 if __name__ == "__main__":
-    p1 = Flower("Rose", 5, 15, "White")
-    p1.set_age(-3)
+    p1 = Vegetable("ToMaTo", 5, 15, "ApRiL", 0)
     p1.show()
-    p1.set_height(-3)
+    p1.age(20)
     p1.show()
