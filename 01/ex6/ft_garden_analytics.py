@@ -60,7 +60,7 @@ class Plant:
         self._data.inrease_grow_calls()
 
     def age(self, days: int):
-        self.grow(days * 0.8)
+        self.grow(days * 2)
         self._age = self._age + days
         self._data.inrease_age_calls()
 

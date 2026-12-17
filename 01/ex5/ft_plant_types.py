@@ -28,7 +28,7 @@ class Plant:
         self._height = self._height + growth
 
     def age(self, days: int):
-        self.grow(days * 0.8)
+        self.grow(days * 2)
         self._age = self._age + days
 
     def show(self):
