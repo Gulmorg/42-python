@@ -1,0 +1,36 @@
+class GardenError(Exception):
+    def __init__(self, message: str = "Garden Error"):
+        self._message = message
+        super().__init__(self._message)
+
+
+class PlantError(GardenError):
+    def __init__(self, message: str = "Plant Error", input: str = ""):
+        self._message = message
+        self._input = input
+        super().__init__(self._message)
+
+
+def water_plant(plant_name: str):
+    if plant_name != plant_name.capitalize():
+        raise PlantError("Plant name must be capitalized!", plant_name)
+    print(f"Watered {plant_name}.")
+
+
+def test_watering_system():
+    try:
+        print("Water system opened.")
+        water_plant("Rose")
+        water_plant("Nightshade")
+        water_plant("tulip")
+        water_plant("Poppy")
+        water_plant("Wolfsbane")
+    except PlantError as e:
+        print(f"Caught {e.__class__.__name__}, {e} Faulty input: {e._input}")
+        return
+    finally:
+        print("Water system closed.")
+
+
+if __name__ == "__main__":
+    test_watering_system()
