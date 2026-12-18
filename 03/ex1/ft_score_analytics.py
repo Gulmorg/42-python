@@ -2,37 +2,37 @@ import sys as s
 
 
 def display_analytics(scores: list):
-    count = scores.__len__()
+    count = len(scores)
     if count == 0:
         print("No scores provided. \
 Usage: python3 ft_score_analytics.py <score1> <score2> ...")
         return
     print("Scores processed: [", end="")
     total = 0
-    highest = 0
-    lowest = scores[0]
+    high = 0
+    low = scores[0]
     for i in range(count):
         print(scores[i], end="")
         total += scores[i]
-        if scores[i] > highest:
-            highest = scores[i]
-        if scores[i] < lowest:
-            lowest = scores[i]
+        if scores[i] > high:
+            high = scores[i]
+        if scores[i] < low:
+            low = scores[i]
         if i != count - 1:
             print(", ", end="")
     print("]")
     print(f"Total players: {count}")
     print(f"Total score: {total}")
-    print(f"Average score: {total / count}")
-    print(f"High score: {highest}")
-    print(f"Low score: {lowest}")
-    print(f"Score range: {highest - lowest}")
+    print(f"Average score: {total / count, 2}")
+    print(f"High score: {high}")
+    print(f"Low score: {low}")
+    print(f"Score range: {high - low}")
 
 
-def populate_list(argc: int, argv: list):
+def populate_list(argv: list):
     i = 1
     lst = list()
-    while i < argc:
+    while i < len(argv):
         try:
             lst.append(int(argv[i]))
         except ValueError:
@@ -43,7 +43,6 @@ def populate_list(argc: int, argv: list):
 
 
 if __name__ == "__main__":
-    argc = s.argv.__len__()
     print("=== Player Score Analytics ===")
-    scores = populate_list(argc, s.argv)
+    scores = populate_list(s.argv)
     display_analytics(scores)
