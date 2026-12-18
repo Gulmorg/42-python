@@ -1,6 +1,6 @@
 def ft_plot_area():
     x = input("Enter length: ")
     y = input("Enter width: ")
-    x = int(x)
-    y = int(y)
-    print("Plot area:", x * y)
+    num_x = int(x)
+    num_y = int(y)
+    print("Plot area:", num_x * num_y)
