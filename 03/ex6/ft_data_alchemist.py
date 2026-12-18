@@ -1,15 +1,6 @@
 import random as rd
 
 
-
-
-
-
-
-
-
-
-
 def main():
     print("=== Game Data Alchemist ===\n")
 
@@ -32,7 +23,6 @@ def main():
 
     _dict_hi = {x: _dict_og[x] for x in _dict_og if _dict_og[x] > _average}
     print(f"High scores: {_dict_hi}")
-   
 
 
 if __name__ == "__main__":
