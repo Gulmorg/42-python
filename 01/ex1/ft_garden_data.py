@@ -1,11 +1,11 @@
 class Plant:
     def __init__(slf, name: str = "", height: int = 0, age: int = 0):
-        slf.name: str = name
-        slf.height: int = height
-        slf.age: int = age
+        slf._name: str = name
+        slf._height: int = height
+        slf._age: int = age
 
     def show(s):
-        print(f"{s.name.capitalize()}: {s.height}cm, {s.age} days old")
+        print(f"{s._name.capitalize()}: {s._height}cm, {s._age} days old")
 
 
 if __name__ == "__main__":

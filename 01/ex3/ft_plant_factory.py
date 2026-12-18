@@ -1,19 +1,19 @@
 class Plant:
     def __init__(self, name: str = "", height: int = 0, age: int = 0):
-        self.plant_name: str = name
-        self.plant_height: int = height
-        self.plant_age: int = age
+        self._name: str = name
+        self._height: int = height
+        self._age: int = age
 
     def show(self):
-        print(f"{self.plant_name.capitalize()}: \
-{round(self.plant_height, 1)}cm, {self.plant_age} days old")
+        print(f"{self._name.capitalize()}: \
+{round(self._height, 1)}cm, {self._age} days old")
 
     def grow(self, growth: int = 1):
-        self.plant_height = self.plant_height + growth
+        self._height = self._height + growth
 
     def age(self, days: int = 1):
         self.grow(days * 2)
-        self.plant_age = self.plant_age + days
+        self._age = self._age + days
 
 
 if __name__ == "__main__":

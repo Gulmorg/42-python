@@ -4,7 +4,7 @@ class Plant:
         self._height: int = height
         self._age: int = age
 
-    def get_age(self):
+    def get_age(self) -> int:
         return self._age
 
     def set_age(self, age):
@@ -14,7 +14,7 @@ class Plant:
             return
         self._age = age
 
-    def get_height(self):
+    def get_height(self) -> int:
         return self._height
 
     def set_height(self, age):

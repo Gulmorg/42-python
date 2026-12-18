@@ -1,9 +1,9 @@
 import math
 
 
-def get_player_pos():
+def get_player_pos() -> tuple[float, float, float]:
     while 1:
-        lst = input("\
+        lst: list[str] = input("\
 Enter new coordinates as floats in format 'x,y,z': ").split(',')
         if len(lst) != 3:
             print("Invalid syntax")
@@ -11,7 +11,8 @@ Enter new coordinates as floats in format 'x,y,z': ").split(',')
         try:
             for i in range(len(lst)):
                 float(lst[i])
-            _output = (float(lst[0]), float(lst[1]), float(lst[2]))
+            _output: tuple[float, float, float] = (
+                float(lst[0]), float(lst[1]), float(lst[2]))
             break
         except ValueError as e:
             print(f"Error on parameter '{lst[i]}' {e}")

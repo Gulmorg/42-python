@@ -2,15 +2,15 @@ import sys as s
 
 
 def display_analytics(scores: list):
-    count = len(scores)
+    count: int = len(scores)
     if count == 0:
         print("No scores provided. \
 Usage: python3 ft_score_analytics.py <score1> <score2> ...")
         return
     print("Scores processed: [", end="")
-    total = 0
-    high = 0
-    low = scores[0]
+    total: int = 0
+    high: int = 0
+    low: int = scores[0]
     for i in range(count):
         print(scores[i], end="")
         total += scores[i]
@@ -30,8 +30,8 @@ Usage: python3 ft_score_analytics.py <score1> <score2> ...")
 
 
 def populate_list(argv: list):
-    i = 1
-    lst = list()
+    i: int = 1
+    lst: list = list()
     while i < len(argv):
         try:
             lst.append(int(argv[i]))
