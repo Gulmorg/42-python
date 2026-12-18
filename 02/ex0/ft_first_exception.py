@@ -1,12 +1,13 @@
-def input_temperature(temp_str: str):
+def input_temperature(temp_str: str) -> int:
     try:
         return int(temp_str)
     except ValueError:
         print("Error! Value invalid.")
+        return 0
 
 
 def test_temperature(string: str):
-    out = input_temperature(string)
+    out: int = input_temperature(string)
     if (out):
         print(out)
 

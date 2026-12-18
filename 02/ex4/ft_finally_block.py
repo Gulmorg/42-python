@@ -1,13 +1,13 @@
 class GardenError(Exception):
     def __init__(self, message: str = "Garden Error"):
-        self._message = message
+        self._message: str = message
         super().__init__(self._message)
 
 
 class PlantError(GardenError):
     def __init__(self, message: str = "Plant Error", input: str = ""):
-        self._message = message
-        self._input = input
+        self._message: str = message
+        self._input: str = input
         super().__init__(self._message)
 
 

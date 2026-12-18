@@ -1,18 +1,18 @@
 class GardenError(Exception):
     def __init__(self, message: str = "Garden Error"):
-        self._message = message
+        self._message: str = message
         super().__init__(self._message)
 
 
 class PlantError(GardenError):
     def __init__(self, message: str = "Plant Error"):
-        self._message = message
+        self._message: str = message
         super().__init__(self._message)
 
 
 class WaterError(GardenError):
     def __init__(self, message: str = "Water Error"):
-        self._message = message
+        self._message: str = message
         super().__init__(self._message)
 
 
@@ -30,7 +30,7 @@ def create_plant(name: str):
 
 class WaterStorage():
     def __init__(self, reserves: int = 0):
-        self._water_reserves = reserves
+        self._water_reserves: int = reserves
 
     def water_plants(self, amount: int):
         if amount > self._water_reserves:
@@ -58,7 +58,7 @@ def test_errors():
     print()
 
     try:
-        storage = WaterStorage(500)
+        storage: WaterStorage = WaterStorage(500)
         storage.water_plants(300)
         storage.water_plants(300)
     except GardenError as e:
