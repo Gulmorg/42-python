@@ -10,7 +10,17 @@ def mutate_text(text: str):
         _output = "".join([_output, "#\n", _lines[i]])
         i += 1
     _output = "".join([_output, "#"])
+    print("Transform data:\n---\n")
     print(_output)
+    _input: str = input("\n---\nEnter new file name (or empty):")
+    if _input == "":
+        print("Not saving data.")
+        return
+    _io: typing.IO = open(_input, "w")
+    print(f"Saving data to '{_input}'")
+    _io.write(_output)
+    print(f"Data saved in file '{_input}'")
+    _io.close()
 
 
 def read_file(file: str) -> str:
@@ -21,13 +31,14 @@ def read_file(file: str) -> str:
         print("---\n")
         _text: str = _io_stream.read()
         print(_text)
-        print(f"\n---\nFile '{file}' closed.")
+        print(f"\n---\nFile '{file}' closed.\n")
         _io_stream.close()
+        mutate_text(_text)
     except OSError as e:
         print(f"Error opening file '{file}': {e}")
     except Exception as e:
         print(e)
-        print(f"\n---\nFile '{file}' closed.")
+        print(f"\n---\nFile '{file}' closed.\n")
         _io_stream.close()
     return _text
 
@@ -36,8 +47,7 @@ def main(argc: int, argv: list[str]):
     if argc == 1:
         print(f"Usage: {argv[0]} <file>")
         return
-    _text: str = read_file(argv[1])
-    mutate_text(_text)
+    read_file(argv[1])
 
 
 if __name__ == "__main__":
