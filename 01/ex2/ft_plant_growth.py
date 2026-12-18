@@ -26,4 +26,3 @@ if __name__ == "__main__":
         plant.age(1)
         plant.show()
     print(f"Growth this week: {round(plant.plant_height - start_height, 2)}")
-    
