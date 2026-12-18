@@ -1,8 +1,8 @@
 class Plant:
     def __init__(self, name: str = "", height: int = 0, age: int = 0):
-        self.plant_name = name
-        self.plant_height = height
-        self.plant_age = age
+        self.plant_name: str = name
+        self.plant_height: int = height
+        self.plant_age: int = age
 
     def show(self):
         print(f"{self.plant_name.capitalize()}: \
@@ -18,9 +18,9 @@ class Plant:
 
 if __name__ == "__main__":
     print("=== Garden Plant Registry ===")
-    plant = Plant("rose", 25, 30)
+    plant: Plant = Plant("rose", 25, 30)
     plant.show()
-    start_height = plant.plant_height
+    start_height: int = plant.plant_height
     for i in range(7):
         print(f"=== Day {i + 1} ===")
         plant.age(1)

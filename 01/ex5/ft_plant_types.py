@@ -1,8 +1,8 @@
 class Plant:
     def __init__(self, name: str, height: int, age: int):
-        self._name = name
-        self._height = height
-        self._age = age
+        self._name: str = name
+        self._height: int = height
+        self._age: int = age
 
     def get_age(self):
         return self._age
@@ -40,12 +40,12 @@ class Flower(Plant):
     def __init__(self, name: str, height: int, age: int,
                  color: str):
         super().__init__(name, height, age)
-        self._color = color
-        self._bloomed = 0
+        self._color: str = color
+        self._bloomed: bool = False
 
     def bloom(self):
         print(f"[asking the {self._name.lower()} to bloom]")
-        self._bloomed = 1
+        self._bloomed = True
 
     def show(self):
         super().show()

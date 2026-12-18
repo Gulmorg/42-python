@@ -1,15 +1,15 @@
 class Plant:
     def __init__(self, name: str, height: int, age: int):
-        self._name = name
-        self._height = height
-        self._age = age
-        self._data = self.PlantData()
+        self._name: str = name
+        self._height: int = height
+        self._age: int = age
+        self._data: Plant.PlantData = self.PlantData()
 
     class PlantData:
         def __init__(self):
-            self._grow_calls = 0
-            self._age_calls = 0
-            self._show_calls = 0
+            self._grow_calls: int = 0
+            self._age_calls: int = 0
+            self._show_calls: int = 0
 
         def inrease_grow_calls(self):
             self._grow_calls += 1
@@ -77,13 +77,13 @@ class Flower(Plant):
     def __init__(self, name: str, height: int, age: int,
                  color: str):
         super().__init__(name, height, age)
-        self._color = color
-        self._bloomed = 0
+        self._color: str = color
+        self._bloomed: bool = False
 
     def bloom(self):
         print(f"[asking the {self._name.lower()} to bloom]")
-        self._bloomed = 1
-        self._seed = Seed()
+        self._bloomed = True
+        self._seed: Seed = Seed()
         self._seed.add_seed(42)
 
     def show(self):
@@ -98,7 +98,7 @@ class Flower(Plant):
 
 class Seed(Flower):
     def __init__(self):
-        self._seed_count = 0
+        self._seed_count: int = 0
 
     def add_seed(self, amount: int):
         self._seed_count += amount
@@ -111,13 +111,13 @@ class Tree(Plant):
     def __init__(self, name: str, height: int, age: int,
                  trunk_diameter: int):
         super().__init__(name, height, age)
-        self._trunk_diameter = trunk_diameter
+        self._trunk_diameter: int = trunk_diameter
         self._data: Tree.TreeData = self.TreeData()
 
     class TreeData(Plant.PlantData):
         def __init__(self):
             super().__init__()
-            self._shade_calls = 0
+            self._shade_calls: int = 0
 
         def inrease_shade_calls(self):
             self._shade_calls += 1
@@ -144,8 +144,8 @@ class Vegetable(Plant):
     def __init__(self, name: str, height: int, age: int,
                  harvest_season: str, nutritional_value: int):
         super().__init__(name, height, age)
-        self._harvest_season = harvest_season
-        self._nutritional_value = nutritional_value
+        self._harvest_season: str = harvest_season
+        self._nutritional_value: int = nutritional_value
 
     def grow(self, growth: int):
         super().grow(growth)

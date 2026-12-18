@@ -1,8 +1,8 @@
 class Plant:
     def __init__(slf, name: str = "", height: int = 0, age: int = 0):
-        slf.name = name
-        slf.height = height
-        slf.age = age
+        slf.name: str = name
+        slf.height: int = height
+        slf.age: int = age
 
     def show(s):
         print(f"{s.name.capitalize()}: {s.height}cm, {s.age} days old")

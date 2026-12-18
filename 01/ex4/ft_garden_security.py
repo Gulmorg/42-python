@@ -1,8 +1,8 @@
 class Plant:
     def __init__(self, name: str = "", height: int = 0, age: int = 0):
-        self._name = name
-        self._height = height
-        self._age = age
+        self._name: str = name
+        self._height: int = height
+        self._age: int = age
 
     def get_age(self):
         return self._age
@@ -37,7 +37,7 @@ class Plant:
 
 
 if __name__ == "__main__":
-    p1 = Plant("Rose", 5, 15)
+    p1: Plant = Plant("Rose", 5, 15)
     p1.set_age(-3)
     p1.show()
     p1.set_height(-3)
