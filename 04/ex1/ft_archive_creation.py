@@ -41,5 +41,5 @@ def main(argc: int, argv: list[str]):
 
 
 if __name__ == "__main__":
-    argc = len(s.argv)    
+    argc = len(s.argv)
     main(argc, s.argv)
