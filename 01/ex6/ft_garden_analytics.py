@@ -112,7 +112,7 @@ class Tree(Plant):
                  trunk_diameter: int):
         super().__init__(name, height, age)
         self._trunk_diameter = trunk_diameter
-        self._data = self.TreeData()
+        self._data: Tree.TreeData = self.TreeData()
 
     class TreeData(Plant.PlantData):
         def __init__(self):
