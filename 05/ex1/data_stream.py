@@ -190,23 +190,23 @@ def main():
     print()
     stream.print_processors_stats()
 
-    #print("== Second Process ==")
-    #stream.process_stream(lst)
-    #print()
-    #stream.print_processors_stats()
-    #print()
-    #for proc in procs:
-    #    if proc.get_count():
-    #        print(f"Output of {proc.__class__.__name__}: ", end="")
-    #    else:
-    #        print(f"{proc.__class__.__name__} was not used.")
-    #    while proc.get_count():
-    #        if proc.get_count() != 1:
-    #            print(proc.output(), end=", ")
-    #        else:
-    #            print(proc.output())
-    #print()
-    #stream.print_processors_stats()
+    # print("== Second Process ==")
+    # stream.process_stream(lst)
+    # print()
+    # stream.print_processors_stats()
+    # print()
+    # for proc in procs:
+    #     if proc.get_count():
+    #         print(f"Output of {proc.__class__.__name__}: ", end="")
+    #     else:
+    #         print(f"{proc.__class__.__name__} was not used.")
+    #     while proc.get_count():
+    #         if proc.get_count() != 1:
+    #             print(proc.output(), end=", ")
+    #         else:
+    #             print(proc.output())
+    # print()
+    # stream.print_processors_stats()
 
 
 if __name__ == "__main__":
