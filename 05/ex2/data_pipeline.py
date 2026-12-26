@@ -173,13 +173,17 @@ class LogProcessor(DataProcessor):
 
         if isinstance(data, list):
             for element in data:
+                out: list[str] = []
                 for v in element.values():
-                    self._data.append((self._count, str(v)))
-                    self._count += 1
-        else:
-            for v in data.values():
-                self._data.append((self._count, str(v)))
+                    out.append(v)
+                self._data.append((self._count, f"{out[0]}: {out[1]}"))
                 self._count += 1
+        else:
+            out_one: list[str] = []
+            for v in data.values():
+                out_one.append(v)
+            self._data.append((self._count, f"{out_one[0]}: {out_one[1]}"))
+            self._count += 1
 
 
 def main():
@@ -189,8 +193,9 @@ def main():
         [3.14, -1, 2.71],
         [
             {'log_level': 'WARNING',
-                'log_message': 'Telnet access! Use ssh instead'},
-            {'log_level': 'INFO', 'log_message': 'User wil is connected'}
+             'log_message': 'Telnet access! Use ssh instead'},
+            {'log_level': 'INFO',
+             'log_message': 'User wil is connected'}
         ],
         42,
         ['Hi', 'five']

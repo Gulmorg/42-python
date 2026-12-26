@@ -142,10 +142,16 @@ class LogProcessor(DataProcessor):
 
         if isinstance(data, list):
             for element in data:
-                self._data.append((self._count, str(element)))
+                out: list[str] = []
+                for v in element.values():
+                    out.append(v)
+                self._data.append((self._count, f"{out[0]}: {out[1]}"))
                 self._count += 1
         else:
-            self._data.append((self._count, str(data)))
+            out_one: list[str] = []
+            for v in data.values():
+                out_one.append(v)
+            self._data.append((self._count, f"{out_one[0]}: {out_one[1]}"))
             self._count += 1
 
 
