@@ -6,7 +6,8 @@ from abc import ABC, abstractmethod
 class DataProcessor(ABC):
     def __init__(self) -> None:
         super().__init__()
-        self._count = 0
+        self._count: int = 0
+        self._id: int = 0
         self._data: list[tuple[int, str]] = []
 
     @abstractmethod
@@ -48,13 +49,13 @@ class CSV_Plugin(ExportPlugin):
 
 class JSON_Plugin(ExportPlugin):
     def process_output(self, data: list[tuple[int, str]]) -> None:
-        output: str = str()
+        output: str = "{"
         i: int = 0
         for i in range(len(data)):
             if i == 0:
-                output = "{".join([output, data[i][1]])
+                output = f"{output}\"{data[i][0]}\": \"{data[i][1]}\""
             else:
-                output = ",".join([output, data[i][1]])
+                output = f"{output}, \"{data[i][0]}\": \"{data[i][1]}\""
         output = "".join([output, "}"])
         print(f"{self.__class__.__name__} Output:")
         print(output)
@@ -123,11 +124,13 @@ class NumericProcessor(DataProcessor):
 
         if isinstance(data, list):
             for item in data:
-                self._data.append((self._count, str(item)))
+                self._data.append((self._id, str(item)))
                 self._count += 1
+                self._id += 1
         else:
-            self._data.append((self._count, str(data)))
+            self._data.append((self._id, str(data)))
             self._count += 1
+            self._id += 1
 
 
 class TextProcessor(DataProcessor):
@@ -150,11 +153,13 @@ class TextProcessor(DataProcessor):
 
         if isinstance(data, list):
             for item in data:
-                self._data.append((self._count, item))
+                self._data.append((self._id, item))
                 self._count += 1
+                self._id += 1
         else:
-            self._data.append((self._count, data))
+            self._data.append((self._id, data))
             self._count += 1
+            self._id += 1
 
 
 class LogProcessor(DataProcessor):
@@ -165,7 +170,6 @@ class LogProcessor(DataProcessor):
         if isinstance(data, dict):
             for k, v in data.items():  # type: ignore
                 if not isinstance(k, str) or not isinstance(v, str):
-                    print("false")
                     return False
             return True
         elif isinstance(data, list):
@@ -189,14 +193,16 @@ class LogProcessor(DataProcessor):
                 out: list[str] = []
                 for v in element.values():
                     out.append(v)
-                self._data.append((self._count, f"{out[0]}: {out[1]}"))
+                self._data.append((self._id, f"{out[0]}: {out[1]}"))
                 self._count += 1
+                self._id += 1
         else:
             out_one: list[str] = []
             for v in data.values():
                 out_one.append(v)
-            self._data.append((self._count, f"{out_one[0]}: {out_one[1]}"))
+            self._data.append((self._id, f"{out_one[0]}: {out_one[1]}"))
             self._count += 1
+            self._id += 1
 
 
 def main():
@@ -227,6 +233,7 @@ def main():
     stream.process_stream(lst)
     stream.process_stream(lst)
     stream.process_stream(lst)
+    stream.process_stream(lst)
     print()
     stream.print_processors_stats()
     print()
@@ -235,8 +242,9 @@ def main():
         JSON_Plugin()
     ]
     for plugin in plugins:
-        stream.output_pipeline(3, plugin)
+        stream.output_pipeline(5, plugin)
         print()
+    stream.print_processors_stats()
 
 
 if __name__ == "__main__":
