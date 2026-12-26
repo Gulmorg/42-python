@@ -45,7 +45,7 @@ class DataStream():
                         err = False
                         proc.ingest(item)
                         if isinstance(item, list):
-                            proc_info[proc] += len(item)  # type: ignore
+                            proc_info[proc] += item.__len__()
                         else:
                             proc_info[proc] += 1
                         continue
