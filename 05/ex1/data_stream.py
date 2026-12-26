@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 class DataProcessor(ABC):
     def __init__(self) -> None:
         super().__init__()
-        self._count = 0
+        self._count: int = 0
         self._data: list[tuple[int, str]] = []
 
     @abstractmethod
