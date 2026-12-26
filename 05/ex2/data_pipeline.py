@@ -33,6 +33,18 @@ class ExportPlugin(Protocol):
         pass
 
 
+class CSV_Plugin(ExportPlugin):
+    def process_output(self, data: list[tuple[int, str]]) -> None:
+        output: str = str()
+        i: int = 0
+        for i in range(len(data)):
+            if i == 0:
+                output = "".join([output, data[i][1]])
+            else:
+                output = ",".join([output, data[i][1]])
+        print(output)
+
+
 class DataStream():
     def __init__(self) -> None:
         self._data_proc: list[dict[DataProcessor, int]] = []
@@ -67,7 +79,15 @@ class DataStream():
 remaining {k.get_count()} on processor")
 
     def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
-        pass
+        for proc_info in self._data_proc:
+            for proc in proc_info.keys():
+                print("CSV Output:")
+                lst: list[tuple[int, str]] = []
+                i = 0
+                while i < nb:
+                    lst.insert(0, proc.output())
+                    i += 1
+                plugin.process_output(lst)
 
 
 class NumericProcessor(DataProcessor):
@@ -153,15 +173,51 @@ class LogProcessor(DataProcessor):
 
         if isinstance(data, list):
             for element in data:
-                self._data.append((self._count, str(element)))
-                self._count += 1
+                for v in element.values():
+                    self._data.append((self._count, str(v)))
+                    self._count += 1
         else:
-            self._data.append((self._count, str(data)))
-            self._count += 1
+            for v in data.values():
+                self._data.append((self._count, str(v)))
+                self._count += 1
 
 
 def main():
-    pass
+    print("== DataStream statistics ==\n")
+    lst: list[Any] = [
+        'Hello world',
+        [3.14, -1, 2.71],
+        [
+            {'log_level': 'WARNING',
+                'log_message': 'Telnet access! Use ssh instead'},
+            {'log_level': 'INFO', 'log_message': 'User wil is connected'}
+        ],
+        42,
+        ['Hi', 'five']
+    ]
+
+    stream = DataStream()
+    procs: list[DataProcessor] = [
+        NumericProcessor(),
+        TextProcessor(),
+        LogProcessor()
+    ]
+    stream.register_processor(procs[0])
+    stream.register_processor(procs[1])
+    stream.register_processor(procs[2])
+    stream.process_stream(lst)
+    stream.process_stream(lst)
+    stream.process_stream(lst)
+    stream.process_stream(lst)
+    print()
+    stream.print_processors_stats()
+    print()
+    plugins: list[ExportPlugin] = [
+        CSV_Plugin()
+    ]
+    for plugin in plugins:
+        stream.output_pipeline(3, plugin)
+        print()
 
 
 if __name__ == "__main__":
