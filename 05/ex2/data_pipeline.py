@@ -42,6 +42,21 @@ class CSV_Plugin(ExportPlugin):
                 output = "".join([output, data[i][1]])
             else:
                 output = ",".join([output, data[i][1]])
+        print(f"{self.__class__.__name__} Output:")
+        print(output)
+
+
+class JSON_Plugin(ExportPlugin):
+    def process_output(self, data: list[tuple[int, str]]) -> None:
+        output: str = str()
+        i: int = 0
+        for i in range(len(data)):
+            if i == 0:
+                output = "{".join([output, data[i][1]])
+            else:
+                output = ",".join([output, data[i][1]])
+        output = "".join([output, "}"])
+        print(f"{self.__class__.__name__} Output:")
         print(output)
 
 
@@ -50,7 +65,6 @@ class DataStream():
         self._data_proc: list[dict[DataProcessor, int]] = []
 
     def register_processor(self, proc: DataProcessor) -> None:
-        print(f"Registering {proc.__class__.__name__}")
         self._data_proc.append({proc: 0})
 
     def process_stream(self, stream: list[Any]) -> None:
@@ -81,7 +95,6 @@ remaining {k.get_count()} on processor")
     def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
         for proc_info in self._data_proc:
             for proc in proc_info.keys():
-                print("CSV Output:")
                 lst: list[tuple[int, str]] = []
                 i = 0
                 while i < nb:
@@ -207,9 +220,9 @@ def main():
         TextProcessor(),
         LogProcessor()
     ]
-    stream.register_processor(procs[0])
-    stream.register_processor(procs[1])
-    stream.register_processor(procs[2])
+    for proc in procs:
+        print(f"Registering {proc.__class__.__name__}")
+        stream.register_processor(proc)
     stream.process_stream(lst)
     stream.process_stream(lst)
     stream.process_stream(lst)
@@ -218,7 +231,8 @@ def main():
     stream.print_processors_stats()
     print()
     plugins: list[ExportPlugin] = [
-        CSV_Plugin()
+        CSV_Plugin(),
+        JSON_Plugin()
     ]
     for plugin in plugins:
         stream.output_pipeline(3, plugin)

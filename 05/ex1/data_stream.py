@@ -30,7 +30,6 @@ class DataStream():
         self._data_proc: list[dict[DataProcessor, int]] = []
 
     def register_processor(self, proc: DataProcessor) -> None:
-        print(f"Registering {proc.__class__.__name__}")
         self._data_proc.append({proc: 0})
 
     def process_stream(self, stream: list[Any]) -> None:
@@ -175,9 +174,9 @@ def main():
         TextProcessor(),
         LogProcessor()
     ]
-    stream.register_processor(procs[0])
-    stream.register_processor(procs[1])
-    stream.register_processor(procs[2])
+    for proc in procs:
+        print(f"Registering {proc.__class__.__name__}")
+        stream.register_processor(proc)
     print()
     stream.process_stream(lst)
     print()
