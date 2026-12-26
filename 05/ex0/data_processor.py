@@ -94,8 +94,8 @@ class LogProcessor(DataProcessor):
                         if not isinstance(k, str) or\
                            not isinstance(v, str):
                             return False
-                    return True
-                return False
+                else:
+                    return False
             return True
         return False
 
@@ -122,7 +122,14 @@ def test_processor(proc: DataProcessor):
 
     dct: dict[str, str] = {"key1": "val1"}
     lst_dct: list[dict[str, str]] = [{"k0": "v0"}, {"k1": "v1"},
-                                     {"k2": "v2"}, {"k3": "v3"}, {"k4": "v4"}]
+                                     {"k2": "v2"}, {"k3": "v3"},
+                                     {"k4": "v4"}]
+    bad_lst_dct: list[dict[Any, Any]] = [{"k0": "v0"}, {"k1": "v1"},
+                                         {"k2": "v2"}, {"k3": "v3"},
+                                         {5: True}]
+    bad_lst_any: list[Any] = [{"k0": "v0"}, {"k1": "v1"},
+                              {"k2": "v2"}, ("bk3", "bv3"),
+                              {"k4": "v4"}]
 
     # Tests with validate
     if proc.validate(num):
@@ -159,6 +166,20 @@ def test_processor(proc: DataProcessor):
         print(proc.output())
         print(proc.output())
         print(proc.output())
+    if proc.validate(bad_lst_dct):
+        proc.ingest(bad_lst_dct)
+        print(proc.output())
+        print(proc.output())
+        print(proc.output())
+        print(proc.output())
+        print(proc.output())
+    if proc.validate(bad_lst_any):
+        proc.ingest(bad_lst_any)
+        print(proc.output())
+        print(proc.output())
+        print(proc.output())
+        print(proc.output())
+        print(proc.output())
 
     # Tests without validate
     # proc.ingest(num)
@@ -172,7 +193,7 @@ def test_processor(proc: DataProcessor):
 
 def main():
     print("Numeric Processor:")
-    proc = NumericProcessor()
+    proc: DataProcessor = NumericProcessor()
     test_processor(proc)
 
     print("\nText Processsor:")
