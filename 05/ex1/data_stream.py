@@ -1,0 +1,202 @@
+from builtins import bool
+from typing import Any
+from abc import ABC, abstractmethod
+
+
+class DataProcessor(ABC):
+    def __init__(self) -> None:
+        super().__init__()
+        self._count = 0
+        self._data: list[tuple[int, str]] = []
+
+    @abstractmethod
+    def validate(self, data: Any) -> bool:
+        pass
+
+    @abstractmethod
+    def ingest(self, data: Any) -> None:
+        pass
+
+    def get_count(self):
+        return self._count
+
+    def output(self) -> tuple[int, str]:
+        self._count -= 1
+        return self._data.pop()
+
+
+class DataStream():
+    def __init__(self) -> None:
+        self._data_proc: list[dict[DataProcessor, int]] = []
+
+    def register_processor(self, proc: DataProcessor) -> None:
+        print(f"Registering {proc.__class__.__name__}")
+        self._data_proc.append({proc: 0})
+
+    def process_stream(self, stream: list[Any]) -> None:
+        if not self._data_proc:
+            print("No processor found, no data")
+            return
+        for item in stream:
+            error: bool = True
+            for proc_info in self._data_proc:
+                for proc in proc_info.keys():
+                    if proc.validate(item):
+                        error = False
+                        proc.ingest(item)
+                        if isinstance(item, list):
+                            proc_info[proc] += len(item)  # type: ignore
+                        else:
+                            proc_info[proc] += 1
+                        continue
+            if error:
+                print(f"Can't process element in stream: {item}")
+
+    def print_processors_stats(self) -> None:
+        for proc in self._data_proc:
+            for k, v in proc.items():
+                print(f"{k.__class__.__name__}:  total {v} items processed, \
+remaining {k.get_count()} on processor")
+
+
+class NumericProcessor(DataProcessor):
+    def __init__(self) -> None:
+        super().__init__()
+
+    def validate(self, data: Any) -> bool:
+        if isinstance(data, float) or isinstance(data, int):
+            return True
+        elif isinstance(data, list):
+            for item in data:  # type: ignore
+                if not isinstance(item, int) and not isinstance(item, float):
+                    return False
+            return True
+        return False
+
+    def ingest(self, data: int | float | list[int] | list[float]) -> None:
+        if not self.validate(data):
+            raise ValueError("Input value incompatible")
+
+        if isinstance(data, list):
+            for item in data:
+                self._data.append((self._count, str(item)))
+                self._count += 1
+        else:
+            self._data.append((self._count, str(data)))
+            self._count += 1
+
+
+class TextProcessor(DataProcessor):
+    def __init__(self) -> None:
+        super().__init__()
+
+    def validate(self, data: Any) -> bool:
+        if isinstance(data, str):
+            return True
+        elif isinstance(data, list):
+            for item in data:  # type: ignore
+                if not isinstance(item, str):
+                    return False
+            return True
+        return False
+
+    def ingest(self, data: str | list[str]) -> None:
+        if not self.validate(data):
+            raise ValueError("Input value incompatible")
+
+        if isinstance(data, list):
+            for item in data:
+                self._data.append((self._count, item))
+                self._count += 1
+        else:
+            self._data.append((self._count, data))
+            self._count += 1
+
+
+class LogProcessor(DataProcessor):
+    def __init__(self) -> None:
+        super().__init__()
+
+    def validate(self, data: Any) -> bool:
+        if isinstance(data, dict):
+            for k, v in data.items():  # type: ignore
+                if not isinstance(k, str) or not isinstance(v, str):
+                    print("false")
+                    return False
+            return True
+        elif isinstance(data, list):
+            for item in data:  # type: ignore
+                if isinstance(item, dict):
+                    for k, v in item.items():  # type: ignore
+                        if not isinstance(k, str) or\
+                           not isinstance(v, str):
+                            return False
+                else:
+                    return False
+            return True
+        return False
+
+    def ingest(self, data: dict[str, str] | list[dict[str, str]]) -> None:
+        if not self.validate(data):
+            raise ValueError("Input value incompatible")
+
+        if isinstance(data, list):
+            for element in data:
+                self._data.append((self._count, str(element)))
+                self._count += 1
+        else:
+            self._data.append((self._count, str(data)))
+            self._count += 1
+
+
+def main():
+    print("== DataStream statistics ==\n")
+    lst: list[Any] = [
+        'Hello world',
+        [3.14, -1, 2.71],
+        [
+            {'log_level': 'WARNING',
+             'log_message': 'Telnet access! Use ssh instead'},
+            {'log_level': 'INFO', 'log_message': 'User wil is connected'}
+        ],
+        42,
+        ['Hi', 'five']
+    ]
+
+    stream = DataStream()
+    procs: list[DataProcessor] = [
+        NumericProcessor(),
+        TextProcessor(),
+        LogProcessor()
+    ]
+    stream.register_processor(procs[0])
+    stream.register_processor(procs[1])
+    stream.register_processor(procs[2])
+    print()
+    stream.process_stream(lst)
+    stream.print_processors_stats()
+    print()
+    for proc in procs:
+        print(f"Output of {proc.__class__.__name__}: ", end="")
+        while proc.get_count():
+            if proc.get_count() != 1:
+                print(proc.output(), end=", ")
+            else:
+                print(proc.output())
+    print()
+    stream.print_processors_stats()
+
+    # stream.process_stream(lst)
+    # stream.print_processors_stats()
+    # for proc in procs:
+    #     print(f"Output of {proc.__class__.__name__}: ", end="")
+    #     while proc.get_count():
+    #         if proc.get_count() == 1:
+    #             print(proc.output())
+    #         else:
+    #             print(proc.output(), end=", ")
+    # stream.print_processors_stats()
+
+
+if __name__ == "__main__":
+    main()
