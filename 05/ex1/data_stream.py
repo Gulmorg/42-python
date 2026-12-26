@@ -38,18 +38,18 @@ class DataStream():
             print("No processor found, no data")
             return
         for item in stream:
-            error: bool = True
+            err: bool = True
             for proc_info in self._data_proc:
                 for proc in proc_info.keys():
                     if proc.validate(item):
-                        error = False
+                        err = False
                         proc.ingest(item)
                         if isinstance(item, list):
                             proc_info[proc] += len(item)  # type: ignore
                         else:
                             proc_info[proc] += 1
                         continue
-            if error:
+            if err:
                 print(f"Can't process element in stream: {item}")
 
     def print_processors_stats(self) -> None:
@@ -174,10 +174,14 @@ def main():
     stream.register_processor(procs[2])
     print()
     stream.process_stream(lst)
+    print()
     stream.print_processors_stats()
     print()
     for proc in procs:
-        print(f"Output of {proc.__class__.__name__}: ", end="")
+        if proc.get_count():
+            print(f"Output of {proc.__class__.__name__}: ", end="")
+        else:
+            print(f"{proc.__class__.__name__} was not used.")
         while proc.get_count():
             if proc.get_count() != 1:
                 print(proc.output(), end=", ")
@@ -186,16 +190,23 @@ def main():
     print()
     stream.print_processors_stats()
 
-    # stream.process_stream(lst)
-    # stream.print_processors_stats()
-    # for proc in procs:
-    #     print(f"Output of {proc.__class__.__name__}: ", end="")
-    #     while proc.get_count():
-    #         if proc.get_count() == 1:
-    #             print(proc.output())
-    #         else:
-    #             print(proc.output(), end=", ")
-    # stream.print_processors_stats()
+    #print("== Second Process ==")
+    #stream.process_stream(lst)
+    #print()
+    #stream.print_processors_stats()
+    #print()
+    #for proc in procs:
+    #    if proc.get_count():
+    #        print(f"Output of {proc.__class__.__name__}: ", end="")
+    #    else:
+    #        print(f"{proc.__class__.__name__} was not used.")
+    #    while proc.get_count():
+    #        if proc.get_count() != 1:
+    #            print(proc.output(), end=", ")
+    #        else:
+    #            print(proc.output())
+    #print()
+    #stream.print_processors_stats()
 
 
 if __name__ == "__main__":
