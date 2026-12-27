@@ -1,4 +1,4 @@
-from alchemy.transmutation.recipes import lead_to_gold
+import alchemy.transmutation.recipes as rcp
 
 
-print(lead_to_gold())
+print(rcp.lead_to_gold())
