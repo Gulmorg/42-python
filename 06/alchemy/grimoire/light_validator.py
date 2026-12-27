@@ -1,9 +1,8 @@
-from .light_spellbook import light_spell_allowed_ingredients
+import alchemy.grimoire.light_spellbook as ls
 
 
 def validate_ingredients(ingredients: str) -> str:
-    for allowed in light_spell_allowed_ingredients():
-        if ingredients == allowed:
-            return f"{ingredients} VALID"
-        return f"{ingredients} INVALID"
-    return "INVALID LIST"
+    for allowed in ls.light_spell_allowed_ingredients():
+        if ingredients.casefold() == allowed.casefold():
+            return f"VALID {ingredients}"
+    return f"INVALID {ingredients}"
