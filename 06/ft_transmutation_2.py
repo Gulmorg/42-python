@@ -1,4 +1,4 @@
 import alchemy
 
 
-print(alchemy.transmutation.recipes.lead_to_gold())
+print(alchemy.lead_to_gold())

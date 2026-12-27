@@ -1,5 +1,5 @@
-from alchemy.potions import strength_potion, healing_potion as heal
+import alchemy
 
 
-print(heal())
-print(strength_potion())
+print(alchemy.heal())
+print(alchemy.strength_potion())
