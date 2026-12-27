@@ -28,7 +28,7 @@ def read_file(file: str):
     try:
         print("=== Cyber Archives Recovery ===")
         print(f"Accessing file '{file}'")
-        _io_stream: typing.IO = open(file, "rt")
+        _io_stream: typing.TextIO = open(file, "rt")
         print("---\n")
         _text: str = _io_stream.read()
         print(_text)
