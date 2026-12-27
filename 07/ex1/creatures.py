@@ -32,6 +32,8 @@ class Shiftling(Creature, TransformCapability):
         self._creature_type = "Void/Transform"
 
     def attack(self) -> str:
+        if self._transformed:
+            return f"{self._name} uses Amazingly Transfromed Void Bolt!"
         return f"{self._name} uses Void Bolt!"
 
     def transform(self) -> str:
@@ -53,6 +55,8 @@ class Morphagon(Creature, TransformCapability):
         self._creature_type = "Void/Transform"
 
     def attack(self) -> str:
+        if self._transformed:
+            return f"{self._name} uses Amazingly Transfromed Void Comet!"
         return f"{self._name} uses Void Comet!"
 
     def transform(self) -> str:
