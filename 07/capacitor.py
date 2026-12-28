@@ -1,30 +1,29 @@
-
 from ex1.factories import (
     HealingCreatureFactory, TransformCreatureFactory
 )
 
-fac = HealingCreatureFactory()
-bc = fac.create_base()
+fac_heal = HealingCreatureFactory()
+bc = fac_heal.create_base()
 print(bc.describe())
 print(bc.attack())
-print(bc.heal("Basic Target"))  # type: ignore
+print(bc.heal("Basic Target"))
 print()
-ec = fac.create_evolved()
+ec = fac_heal.create_evolved()
 print(ec.describe())
 print(ec.attack())
-print(ec.heal("Flying Target"))  # type: ignore
+print(ec.heal("Flying Target"))
 print()
-fac = TransformCreatureFactory()
-bc = fac.create_base()
+fac_trans = TransformCreatureFactory()
+bc = fac_trans.create_base()
 print(bc.describe())
 print(bc.attack())
-print(bc.transform())  # type: ignore
+print(bc.transform())
 print(bc.attack())
-print(bc.revert())  # type: ignore
+print(bc.revert())
 print()
-ec = fac.create_evolved()
+ec = fac_trans.create_evolved()
 print(ec.describe())
 print(ec.attack())
-print(ec.transform())  # type: ignore
+print(ec.transform())
 print(ec.attack())
-print(ec.revert())  # type: ignore
+print(ec.revert())
