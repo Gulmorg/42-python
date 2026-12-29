@@ -10,7 +10,7 @@ class Sproutling(Creature, HealCapability):
     def attack(self) -> str:
         return f"{self._name} uses Razor Leaves!"
 
-    def heal(self, target: str):
+    def heal(self, target: str = "itself"):
         return f"{self._name} healed {target}."
 
 
@@ -22,7 +22,7 @@ class Bloomelle(Creature, HealCapability):
     def attack(self) -> str:
         return f"{self._name} uses Thorns!"
 
-    def heal(self, target: str):
+    def heal(self, target: str = "itself"):
         return f"{self._name} healed {target}. It's super effective!"
 
 

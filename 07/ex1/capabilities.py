@@ -7,7 +7,7 @@ class HealCapability(Protocol):
         super().__init__()
 
     @abstractmethod
-    def heal(self, target: str) -> str:
+    def heal(self, target: str = "itself") -> str:
         raise NotImplementedError
 
 
