@@ -31,6 +31,7 @@ def test_watering_system() -> None:
     except PlantError as e:
         print(f"Caught {e.__class__.__name__}, {e} \
 Faulty input: {e.get_intput()}")
+        print("Ending tests and returning to main")
         return
     finally:
         print("Water system closed.")
