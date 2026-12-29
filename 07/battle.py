@@ -1,7 +1,7 @@
 from ex0 import CreatureFactory, FlameFactory, AquaFactory
 
 
-def test_factory(factory: CreatureFactory):
+def test_factory(factory: CreatureFactory) -> None:
     base = factory.create_base()
     print(base.describe())
     print(base.attack())
@@ -10,7 +10,7 @@ def test_factory(factory: CreatureFactory):
     print(evol.attack())
 
 
-def create_base_fight(f1: CreatureFactory, f2: CreatureFactory):
+def create_base_fight(f1: CreatureFactory, f2: CreatureFactory) -> None:
     base1 = f1.create_base()
     base2 = f2.create_base()
     print(base1.describe())
@@ -21,11 +21,12 @@ def create_base_fight(f1: CreatureFactory, f2: CreatureFactory):
     base2.attack()
 
 
-flf = FlameFactory()
-aqf = AquaFactory()
-print("Testing Factory")
-test_factory(flf)
-print()
-test_factory(aqf)
-print()
-create_base_fight(flf, aqf)
+if __name__ == "__main__":
+    flf = FlameFactory()
+    aqf = AquaFactory()
+    print("Testing Factory")
+    test_factory(flf)
+    print()
+    test_factory(aqf)
+    print()
+    create_base_fight(flf, aqf)
