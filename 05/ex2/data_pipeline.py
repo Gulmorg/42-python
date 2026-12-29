@@ -205,7 +205,7 @@ class LogProcessor(DataProcessor):
             self._id += 1
 
 
-def main():
+def main() -> None:
     print("== DataStream statistics ==\n")
     lst: list[Any] = [
         'Hello world',

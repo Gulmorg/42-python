@@ -27,7 +27,7 @@ def gen_event() -> Generator[tuple[str, str]]:
         )
 
 
-def main():
+def main() -> None:
     gen: Generator[tuple[str, str]] = gen_event()
     for _ in range(1000):
         event = next(gen)

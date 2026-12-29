@@ -197,7 +197,7 @@ def test_processor(proc: DataProcessor):
     # proc.ingest(lst_dct)
 
 
-def main():
+def main() -> None:
     print("Numeric Processor:")
     proc: DataProcessor = NumericProcessor()
     test_processor(proc)
