@@ -2,8 +2,8 @@ from ex0.creatures import Creature
 from ex0.factories import CreatureFactory, AquaFactory, FlameFactory
 from ex1.factories import HealingCreatureFactory, TransformCreatureFactory
 from ex2.strategies import (
-    BattleStrategy, NormalStrategy,
-    DefensiveStrategy, AggressiveStrategy
+    BattleStrategy,
+    NormalStrategy, DefensiveStrategy, AggressiveStrategy
 )
 
 
