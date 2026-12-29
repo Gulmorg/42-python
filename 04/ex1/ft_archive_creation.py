@@ -2,45 +2,49 @@ import sys as s
 import typing
 
 
-def mutate_text(text: str):
-    _lines: list[str] = text.split('\n')
-    _output: str = _lines[0]
+def mutate_text(text: str) -> None:
+    lines: list[str] = text.split('\n')
+    output: str = lines[0]
     i: int = 1
-    while i < len(_lines):
-        _output = "".join([_output, "#\n", _lines[i]])
+    while i < len(lines):
+        output = "".join([output, "#\n", lines[i]])
         i += 1
-    _output = "".join([_output, "#"])
+    output = "".join([output, "#"])
     print("Transform data:\n---\n")
-    print(_output)
-    _input: str = input("\n---\nEnter new file name (or empty):")
-    if _input == "":
+    print(output)
+    usr_input: str = input("\n---\nEnter new file name (or empty): ")
+    if usr_input == "":
         print("Not saving data.")
         return
-    _io: typing.IO = open(_input, "w")
-    print(f"Saving data to '{_input}'")
-    _io.write(_output)
-    print(f"Data saved in file '{_input}'")
-    _io.close()
+    io_stream: typing.TextIO = open(usr_input, "w")
+    print(f"Saving data to '{usr_input}'")
+    io_stream.write(output)
+    print(f"Data saved in file '{usr_input}'")
+    io_stream.close()
 
 
 def read_file(file: str) -> str:
+    io_stream: typing.TextIO
+    txt: str = ""
     try:
         print("=== Cyber Archives Recovery ===")
         print(f"Accessing file '{file}'")
-        _io_stream: typing.IO = open(file, "rt")
-        print("---\n")
-        _text: str = _io_stream.read()
-        print(_text)
-        print(f"\n---\nFile '{file}' closed.\n")
-        _io_stream.close()
-        mutate_text(_text)
+        io_stream = open(file, "rt")
     except OSError as e:
         print(f"Error opening file '{file}': {e}")
+        return txt
+    try:
+        print("---\n")
+        txt = io_stream.read()
+        print(txt)
+        print(f"\n---\nFile '{file}' closed.\n")
+        io_stream.close()
+        mutate_text(txt)
     except Exception as e:
         print(e)
         print(f"\n---\nFile '{file}' closed.\n")
-        _io_stream.close()
-    return _text
+        io_stream.close()
+    return txt
 
 
 def main(argc: int, argv: list[str]):

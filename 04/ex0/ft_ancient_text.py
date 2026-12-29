@@ -2,25 +2,26 @@ import sys as s
 import typing
 
 
-def main(argc: int, argv: list[str]):
+def main(argc: int, argv: list[str]) -> None:
     if argc == 1:
         print(f"Usage: {argv[0]} <file>")
         return
     try:
         print("=== Cyber Archives Recovery ===")
-        print(f"Accessing file '{argv[1]}'")
-        _io_stream: typing.IO = open(argv[1], "rt")
-        print("---\n")
-        _text: str = _io_stream.read()
-        print(_text)
-        print(f"\n---\nFile '{argv[1]}' closed.")
-        _io_stream.close()
+        print(f"Accessing file '{argv[1]}'\n---\n")
+        io_stream: typing.TextIO = open(argv[1], "rt")
     except OSError as e:
         print(f"Error opening file '{argv[1]}': {e}")
+        return
+    try:
+        txt: str = io_stream.read()
+        print(txt)
+        print(f"\n---\nFile '{argv[1]}' closed.")
     except Exception as e:
         print(e)
         print(f"\n---\nFile '{argv[1]}' closed.")
-        _io_stream.close()
+    finally:
+        io_stream.close()
 
 
 if __name__ == "__main__":
