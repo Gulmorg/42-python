@@ -12,8 +12,7 @@ def try_heal(creature: Any) -> bool:
     try:
         creature.heal()
         return True
-    except BaseException as e:
-        print(f"Caught Exception at try_heal(): {e}")
+    except BaseException:
         return False
 
 
@@ -22,25 +21,24 @@ def try_transform_revert(creature: Any) -> bool:
         creature.transform()
         creature.revert()
         return True
-    except BaseException as e:
-        print(f"Caught Exception at try_transform_revert(): {e}")
+    except BaseException:
         return False
 
 
-def attack(creature: Any) -> None:
-    creature.attack()
+def attack(creature: Any) -> str:
+    return creature.attack()
 
 
-def heal(creature: Any, target: str) -> None:
-    creature.heal(target)
+def heal(creature: Any, target: str) -> str:
+    return creature.heal(target)
 
 
-def transform(creature: Any):
-    creature.transform()
+def transform(creature: Any) -> str:
+    return creature.transform()
 
 
-def revert(creature: Any):
-    creature.revert()
+def revert(creature: Any) -> str:
+    return creature.revert()
 
 
 class BattleStrategy(ABC):
@@ -52,7 +50,7 @@ class BattleStrategy(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def act(self) -> None:
+    def act(self, creature: Creature) -> None:
         raise NotImplementedError
 
 
@@ -65,11 +63,11 @@ class NormalStrategy(BattleStrategy):
             return True
         return False
 
-    def act(self):
+    def act(self, creature: Creature):
         try:
-            print(attack(self))
+            print(attack(creature))
         except BaseException:
-            raise IncompatibleStrategyError(f"Creature {self} \
+            raise IncompatibleStrategyError(f"Creature {creature} \
 is not compatible with {self.__class__.__name__}")
 
 
@@ -82,12 +80,12 @@ class DefensiveStrategy(BattleStrategy):
             return True
         return False
 
-    def act(self, target: str = "itself") -> None:
+    def act(self, creature: Creature, target: str = "itself") -> None:
         try:
-            print(attack(self))
-            print(heal(self, target))
+            print(attack(creature))
+            print(heal(creature, target))
         except BaseException:
-            raise IncompatibleStrategyError(f"Creature {self} \
+            raise IncompatibleStrategyError(f"Creature {creature} \
 is not compatible with {self.__class__.__name__}")
 
 
@@ -100,11 +98,11 @@ class AggressiveStrategy(BattleStrategy):
             return True
         return False
 
-    def act(self) -> None:
+    def act(self, creature: Creature) -> None:
         try:
-            print(transform(self))
-            print(attack(self))
-            print(revert(self))
+            print(transform(creature))
+            print(attack(creature))
+            print(revert(creature))
         except BaseException:
-            raise IncompatibleStrategyError(f"Creature {self} \
+            raise IncompatibleStrategyError(f"Creature {creature} \
 is not compatible with {self.__class__.__name__}")

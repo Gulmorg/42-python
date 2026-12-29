@@ -4,16 +4,16 @@ from ex1.factories import (
 )
 
 
-def heal(creature: Any, target: str) -> None:
-    creature.heal(target)
+def heal(creature: Any, target: str = "itself") -> str:
+    return creature.heal(target)
 
 
-def transform(creature: Any):
-    creature.transform()
+def transform(creature: Any) -> str:
+    return creature.transform()
 
 
-def revert(creature: Any):
-    creature.revert()
+def revert(creature: Any) -> str:
+    return creature.revert()
 
 
 if __name__ == "__main__":
@@ -21,12 +21,12 @@ if __name__ == "__main__":
     bc = fac_heal.create_base()
     print(bc.describe())
     print(bc.attack())
-    print(heal(bc, "Basic Target"))
+    print(heal(bc))
     print()
     ec = fac_heal.create_evolved()
     print(ec.describe())
     print(ec.attack())
-    print(heal(ec, "Flying Target"))
+    print(heal(ec, "the Tank"))
     print()
 
     fac_trans = TransformCreatureFactory()
