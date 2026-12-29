@@ -1,38 +1,36 @@
 class GardenError(Exception):
-    def __init__(self, message: str = "Garden Error"):
+    def __init__(self, message: str = "Garden Error") -> None:
         self._message: str = message
         super().__init__(self._message)
 
 
 class PlantError(GardenError):
-    def __init__(self, message: str = "Plant Error"):
-        self._message: str = message
-        super().__init__(self._message)
+    def __init__(self, message: str = "Plant Error") -> None:
+        super().__init__(message)
 
 
 class WaterError(GardenError):
-    def __init__(self, message: str = "Water Error"):
-        self._message: str = message
-        super().__init__(self._message)
+    def __init__(self, message: str = "Water Error") -> None:
+        super().__init__(message)
 
 
-def progress_garden_ms(ms: int):
+def progress_garden_ms(ms: int) -> None:
     if ms < 0:
         raise GardenError("Can't progress time backwards!")
     print(f"Garden matured for {ms / 1000} seconds!")
 
 
-def create_plant(name: str):
+def create_plant(name: str) -> str:
     if name == "Rose":
         raise PlantError("Roses are forbidden!")
     return f"Created {name}!"
 
 
 class WaterStorage():
-    def __init__(self, reserves: int = 0):
+    def __init__(self, reserves: int = 0) -> None:
         self._water_reserves: int = reserves
 
-    def water_plants(self, amount: int):
+    def water_plants(self, amount: int) -> None:
         if amount > self._water_reserves:
             raise WaterError("Not enough water in storage!")
 
@@ -41,7 +39,7 @@ class WaterStorage():
 {self._water_reserves}ml of water left in storage.")
 
 
-def test_errors():
+def test_errors() -> None:
     try:
         progress_garden_ms(1000)
         progress_garden_ms(50000)
