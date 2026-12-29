@@ -1,28 +1,30 @@
 import random as rd
 
 
-def main():
+def main() -> None:
     print("=== Game Data Alchemist ===\n")
 
-    _list_original: list[str] = ['Alice', 'bob', 'Charlie', 'dylan',
-                                 'Emma', 'Gregory', 'john', 'kevin', 'Liam']
-    print(f"Initial list of players: {_list_original}")
+    lst_og: list[str] = ['Alice', 'bob', 'Charlie', 'dylan',
+                         'Emma', 'Gregory', 'john', 'kevin', 'Liam']
+    print(f"Initial list of players: {lst_og}")
 
-    _list_cap: list[str] = [item.capitalize() for item in _list_original]
-    print(f"New list with all names capitalized: {_list_cap}")
+    lst_cap: list[str] = [item.capitalize() for item in lst_og]
+    print(f"New list with all names capitalized: {lst_cap}")
 
-    _list_filter: list[str] = [item for item in _list_original
-                               if item == item.capitalize()]
-    print(f"New list of capitalized names only: {_list_filter}\n")
+    lst_filter: list[str] = [item for item in lst_og
+                             if item == item.capitalize()]
+    print(f"New list of capitalized names only: {lst_filter}\n")
 
-    _dict_og = {x: round(rd.random() * 1000, 2) for x in _list_cap}
-    print(f"Score dict: {_dict_og}")
+    dct_og: dict[str, float] = {x: round(rd.random() * 1000, 2)
+                                for x in lst_cap}
+    print(f"Score dict: {dct_og}")
 
-    _average = sum(_dict_og.values()) / len(_dict_og)
-    print(f"Score average is {round(_average, 2)}")
+    average: float = sum(dct_og.values()) / len(dct_og)
+    print(f"Score average is {round(average, 2)}")
 
-    _dict_hi = {x: _dict_og[x] for x in _dict_og if _dict_og[x] > _average}
-    print(f"High scores: {_dict_hi}")
+    dct_high: dict[str, float] = {key: dct_og[key] for key in dct_og.keys()
+                                  if dct_og[key] > average}
+    print(f"High scores: {dct_high}")
 
 
 if __name__ == "__main__":
