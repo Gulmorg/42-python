@@ -23,7 +23,7 @@ def mutate_text(text: str) -> None:
     io_stream.close()
 
 
-def read_file(file: str) -> str:
+def read_file(file: str) -> None:
     io_stream: typing.TextIO
     txt: str = ""
     try:
@@ -32,7 +32,7 @@ def read_file(file: str) -> str:
         io_stream = open(file, "rt")
     except OSError as e:
         print(f"Error opening file '{file}': {e}")
-        return txt
+        return
     try:
         print("---\n")
         txt = io_stream.read()
@@ -44,7 +44,6 @@ def read_file(file: str) -> str:
         print(e)
         print(f"\n---\nFile '{file}' closed.\n")
         io_stream.close()
-    return txt
 
 
 def main(argc: int, argv: list[str]):

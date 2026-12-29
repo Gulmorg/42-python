@@ -14,13 +14,13 @@ def secure_archive(file: str, mode: str = "r",
             out_str = "Invalid read/write mode, use \"r\" or \"w\""
             return (success, out_str)
         success = True
-    except Exception as e:
+    except BaseException as e:
         out_str = str(e)
     finally:
         return (success, out_str)
 
 
-def main():
+def main() -> None:
     print("=== Cyber Archives Security ===\n")
     output: tuple[bool, str] = (False, "")
     print("Using 'secure_archive' to read from a nonexistent file:")

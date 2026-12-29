@@ -2,49 +2,49 @@ import sys as s
 import typing
 
 
-def mutate_text(text: str):
-    _lines: list[str] = text.split('\n')
-    _output: str = _lines[0]
+def mutate_text(text: str) -> None:
+    lines: list[str] = text.split('\n')
+    output: str = lines[0]
     i: int = 1
-    while i < len(_lines):
-        _output = "".join([_output, "#\n", _lines[i]])
+    while i < len(lines):
+        output = "".join([output, "#\n", lines[i]])
         i += 1
-    _output = "".join([_output, "#"])
+    output = "".join([output, "#"])
     print("Transform data:\n---\n")
-    print(_output)
-    print("\n---\nEnter new file name (or empty):", end="")
-    _input: str = s.stdin.readline().split('\n')[0]
-    if _input == "":
+    print(output)
+    print("\n---\nEnter new file name (or empty): ", end="")
+    user_input: str = s.stdin.readline().split('\n')[0]
+    if user_input == "":
         print("Not saving data.")
         return
-    _io: typing.IO = open(_input, "w")
-    print(f"Saving data to '{_input}'")
-    _io.write(_output)
-    print(f"Data saved in file '{_input}'")
-    _io.close()
+    print(f"Saving data to {user_input}")
+    io_stream: typing.TextIO = open(user_input, "w")
+    print(f"Saving data to '{user_input}'")
+    io_stream.write(output)
+    print(f"Data saved in file '{user_input}'")
+    io_stream.close()
 
 
-def read_file(file: str):
+def read_file(file: str) -> None:
     try:
         print("=== Cyber Archives Recovery ===")
         print(f"Accessing file '{file}'")
-        _io_stream: typing.TextIO = open(file, "rt")
-        print("---\n")
-        _text: str = _io_stream.read()
-        print(_text)
-        print(f"\n---\nFile '{file}' closed.\n")
-        _io_stream.close()
-        mutate_text(_text)
+        io_stream: typing.TextIO = open(file, "rt")
     except OSError as e:
-        s.stderr.write(f"Error opening file '{file}': {e}")
-        return ""
+        s.stderr.write(f"[STDERR] Error opening file '{file}': {e}")
+        return
+    try:
+        print("---\n")
+        txt: str = io_stream.read()
+        print(txt)
+        print(f"\n---\nFile '{file}' closed.\n")
+        io_stream.close()
+        mutate_text(txt)
     except Exception as e:
-        print(e)
-        s.stderr.write(f"\n---\nFile '{file}' closed.\n")
-        _io_stream.close()
+        s.stderr.write(str(f"[STDERR] {e}"))
 
 
-def main(argc: int, argv: list[str]):
+def main(argc: int, argv: list[str]) -> None:
     if argc == 1:
         print(f"Usage: {argv[0]} <file>")
         return
